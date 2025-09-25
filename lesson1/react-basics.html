@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const item1 = {
+        name: "Cotton Socks",
+        price: 10,
+      };
+      const item2 = {
+        name: "T-Shirt",
+        price: 8,
+      };
+      let productCost = item1.price + item2.price;
+      let shippingCost = 5;
+      let totalCost = productCost + shippingCost;
+      const btn = <button>Add to Cart</button>;
+      const div = (
+        <div>
+          <div>
+            <p>{item1.name}</p>
+            <p>Price: ${item1.price}</p>
+            {btn}
+          </div>
+
+          <div>
+            <p>{item2.name}</p>
+            <p>Price: ${item2.price}</p>
+            {btn}
+          </div>
+
+         
+          
+          <p>Product Cost: ${productCost}</p>
+          <p>Shipping Cost: ${shippingCost}</p>
+          <p>Total Cost: ${totalCost}</p>
+          <button>Place your order</button>
+
+          {console.log(dayjs().format('MMM D'))}
+          <p>Today is {dayjs().format('MMMM D')}.</p>
+          <p>Current time: {dayjs().format('h:mm:ss A')}</p>
+        </div>
+      );
+      const container = document.querySelector(".js-container");
+      const root = ReactDOM.createRoot(container);
+      root.render(div);
+
+      
+    </script>
+  </body>
+</html>

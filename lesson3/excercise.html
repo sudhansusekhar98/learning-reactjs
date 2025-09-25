@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function CounterApp({ count, setCount }) {
+        function handleClick() {
+          setCount(count + 1);
+        }
+        return (
+          <>
+            <button onClick={handleClick}>
+              Clicked {count === 1 ? `${count} time` : `${count} times`}{" "}
+            </button>
+          </>
+        );
+      }
+
+      function ResetButton({ setCount }) {
+        function handleClick() {
+          setCount(0);
+        }
+        return (
+          <>
+            <button onClick={handleClick}>Reset</button>
+          </>
+        );
+      }
+
+      //text input
+      function TextInput({value, setValue}){
+
+        function saveValue(e){
+          setValue(e.target.value);
+        }
+        function resetValue(e){
+          setValue("");
+        }
+         function setExampleText() {
+          setValue("Alice");
+        }
+        return (
+          <>
+            <input type="text" value={value} onChange={saveValue} placeholder="type your name"/>
+            <button onClick={resetValue}>Reset</button>
+            <button onClick={setExampleText}>Example</button>
+            <p>Hello, {value}</p>
+          </>
+        )
+      }
+
+     
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+        const [value, setValue] = React.useState("");
+
+        return (
+          <div>
+            {/*
+                <CounterApp 
+                  count={count} 
+                  setCount={setCount} 
+                />
+                <CounterApp 
+                  count={count} 
+                  setCount={setCount} 
+                />
+                <ResetButton setCount={setCount} />
+            */}
+              <TextInput value={value} setValue={setValue}/>
+              
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>

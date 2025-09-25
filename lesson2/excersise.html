@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function LoginForm() {
+        return (
+          <div>
+            <p>"Hello Welcome to my website."</p>
+            <input type="text" placeholder="Enter your username" />
+            <br />
+            <input type="password" placeholder="Enter your password" />
+            <br />
+            <button>Login</button>
+            <button>Singup</button>
+          </div>
+        );
+      }
+
+      function ProductDetails({ item, price, image }) {
+
+        //image = "Cotton Socks" ? "https://supersimple.dev/images/cotton-socks.png" : "NA";
+        
+        return (
+          <div>
+            <span>Item: {item} </span> <br/>
+            <img src={image} width="100" />
+            
+            <br />
+            <span><del>Price: {price}</del> </span>
+            <br />
+            <span>Discounted Price: {price / 2}</span>
+            <br />
+            <button>Add to Cart</button>
+          </div>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <ProductDetails item="Cotton Socks" price="10" image="https://supersimple.dev/images/cotton-socks.png" />
+            <ProductDetails item="Tennis Balls" price="8" image="https://supersimple.dev/images/tennis-balls.png"/>
+            <ProductDetails item="T-Shirt" price="12" image="https://supersimple.dev/images/plain-t-shirt.png" />
+          </div>
+        );
+      }
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
